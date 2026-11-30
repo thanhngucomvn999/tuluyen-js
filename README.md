@@ -33,7 +33,7 @@ Yêu cầu: Cần cài extension **Tampermonkey** (hoặc Violentmonkey) trên t
 
 ### Cách 1: Cài đặt trực tiếp qua Tampermonkey (Khuyên dùng)
 1. Nhấn vào nút cài đặt bên dưới để mở file script:
-   👉 **[CÀI ĐẶT ONLUYEN AUTO TOOL TẠI ĐÂY](https://raw.githubusercontent.com/thanhngucomvn999/tuluyen-js/main/loader/tool.user.js)** 👈
+   👉 **[CÀI ĐẶT ONLUYEN AUTO TOOL TẠI ĐÂY](https://raw.githubusercontent.com/thanhngucomvn999/tuluyen-js/main/tool.user.js)** 👈
 2. Màn hình Tampermonkey sẽ tự động hiện ra bảng cài đặt ➔ Nhấn **Cài đặt (Install)**.
 3. Mở trang web `app.onluyen.vn` và bắt đầu làm bài!
 
