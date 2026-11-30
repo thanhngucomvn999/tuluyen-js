@@ -1,0 +1,22 @@
+name: build
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Kiểm tra dist khớp src
+        run: node tools/build.js --check
+      - name: Test bộ đọc đáp án
+        run: node tests/parse-test.js
+      - name: Build lại (nếu lệch)
+        if: failure()
+        run: node tools/build.js

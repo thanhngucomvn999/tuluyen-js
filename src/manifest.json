@@ -1,0 +1,251 @@
+{
+  "name": "onluyen-auto-tool",
+  "version": "13.0.0",
+  "entry": "dist/onluyen_auto_tool_v13.0.user.js",
+  "note": "Các file trong src/ là các PHẦN của CÙNG MỘT closure, phải nối ĐÚNG THỨ TỰ dưới đây. Không đổi thứ tự, không bọc thêm IIFE.",
+  "modules": [
+    {
+      "file": "00-prelude.js",
+      "title": "Đầu file",
+      "lines": [
+        1,
+        18
+      ],
+      "desc": "Userscript metadata (@match/@grant/@connect) + mở closure `(function(){ \"use strict\";`"
+    },
+    {
+      "file": "01-config-models.js",
+      "title": "Danh sách model",
+      "lines": [
+        19,
+        215
+      ],
+      "desc": "Bộ model mặc định (SEED_MODELS), lưu/đọc list model trong localStorage, bộ lọc model \"chết\" (404) 7 ngày, xoay vòng quota."
+    },
+    {
+      "file": "02-state.js",
+      "title": "Trạng thái dùng chung",
+      "lines": [
+        216,
+        273
+      ],
+      "desc": "Biến trạng thái: câu đang mở, cache câu/đáp án (có giới hạn), failCount, cờ pipeline, cooldown, modelHealth..."
+    },
+    {
+      "file": "03-log.js",
+      "title": "Log & render log",
+      "lines": [
+        274,
+        437
+      ],
+      "desc": "LOG system (tối đa 1200 dòng), lọc theo mức, xuất log ra text, bảng log."
+    },
+    {
+      "file": "04-ui-panel.js",
+      "title": "Giao diện panel",
+      "lines": [
+        438,
+        1036
+      ],
+      "desc": "HTML + CSS của panel 6 tab, các thẻ, bảng log, kéo/thu gọn panel."
+    },
+    {
+      "file": "05-dom-refs.js",
+      "title": "Tham chiếu DOM",
+      "lines": [
+        1037,
+        1094
+      ],
+      "desc": "Lấy các element của panel (cfgKey, status, answerSection, logPanelEl...)."
+    },
+    {
+      "file": "06-modes-timing.js",
+      "title": "Chế độ & thời gian",
+      "lines": [
+        1095,
+        1247
+      ],
+      "desc": "Chế độ nguồn (API/OCR), chế độ nộp (bấm/API), preset thời gian, số model song song, timeout."
+    },
+    {
+      "file": "07-utils.js",
+      "title": "Tiện ích",
+      "lines": [
+        1248,
+        1379
+      ],
+      "desc": "Đọc practiceId/stepId từ URL, tìm Bearer token, fetch có timeout, sleep, chuẩn hoá chuỗi."
+    },
+    {
+      "file": "08-buttons.js",
+      "title": "Nút & tương tác DOM",
+      "lines": [
+        1380,
+        1952
+      ],
+      "desc": "Tìm nút NEXT/BỎ QUA/TRẢ LỜI, đọc trạng thái nút (disabled/loading), phát hiện chuyển câu, xử lý hộp thoại, điền ô đáp án, các kiểu bấm (click/pointer/keyboard), công cụ soi nút."
+    },
+    {
+      "file": "09-api-question.js",
+      "title": "API lấy câu hỏi",
+      "lines": [
+        1953,
+        2016
+      ],
+      "desc": "GET /questions/detail/{practiceId}/{qid} + cache câu hỏi + kiểm tra server đã ghi nhận đáp án chưa."
+    },
+    {
+      "file": "10-submit-answer.js",
+      "title": "Nộp đáp án (API) + bấm có kiểm tra",
+      "lines": [
+        2017,
+        2749
+      ],
+      "desc": "Dựng payload đúng 9 khoá như web (dataOptionId / dataOptionText), POST /sendanswer, xác minh lại với server, chuyển câu bằng SPA, bấm lựa chọn/Đúng-Sai CÓ KIỂM TRA (đúng lựa chọn, đúng số hàng), hook bắt payload thật của web."
+    },
+    {
+      "file": "11-ai-gemini.js",
+      "title": "Gọi Gemini",
+      "lines": [
+        2750,
+        3090
+      ],
+      "desc": "Gọi model song song (hedge), hạ cấp tham số khi 400, xử lý 429/503/quota, cắt model 404, đo thời gian."
+    },
+    {
+      "file": "12-question-model.js",
+      "title": "Phân loại câu hỏi",
+      "lines": [
+        3091,
+        3289
+      ],
+      "desc": "Chuẩn hoá JSON API (content/options), nhận dạng dạng câu: trắc nghiệm / Đúng-Sai / điền đáp án, dựng prompt gửi AI."
+    },
+    {
+      "file": "13-answer-parser.js",
+      "title": "Bộ đọc đáp án (QUAN TRỌNG)",
+      "lines": [
+        3290,
+        3647
+      ],
+      "desc": "Biến câu trả lời thô của AI thành đáp án dùng được: khớp nguyên văn lựa chọn, chữ cái A–H, dãy D/S + T/F, nhóm \"Đúng: a,c / Sai: b,d\", tự luận; KHÔNG tự bịa ý thiếu."
+    },
+    {
+      "file": "14-answer-ui.js",
+      "title": "Hiện đáp án lên panel",
+      "lines": [
+        3648,
+        3682
+      ],
+      "desc": "Render ô chọn đáp án / ô nhập để người dùng xem & sửa tay."
+    },
+    {
+      "file": "15-advance.js",
+      "title": "Chuyển câu",
+      "lines": [
+        3683,
+        3903
+      ],
+      "desc": "Chọn & bấm nút chuyển câu, chặn bấm BỎ QUA khi chưa nộp, đồng bộ đáp án trước khi bấm, kết luận khi web không chịu chuyển."
+    },
+    {
+      "file": "16-ocr-mode.js",
+      "title": "Chế độ đọc màn hình (OCR)",
+      "lines": [
+        3904,
+        4542
+      ],
+      "desc": "Đọc đề + lựa chọn + ô nhập ngay trên DOM (không gọi API onluyen), dựng prompt, đọc đáp án từ AI, nộp bằng bấm hoặc JSON dataOptionText."
+    },
+    {
+      "file": "17-diagnostics.js",
+      "title": "Tự kiểm tra hệ thống",
+      "lines": [
+        4543,
+        4760
+      ],
+      "desc": "Kiểm tra URL/token/problemId/key/model/ô nhập/nút nộp/payload + tự kiểm tra bộ đọc đáp án; in báo cáo có cách sửa."
+    },
+    {
+      "file": "18-pipeline.js",
+      "title": "Pipeline 1 câu",
+      "lines": [
+        4761,
+        4997
+      ],
+      "desc": "Luồng chính: tải câu → AI → đọc đáp án → bấm/nộp → chờ web sang câu → dự phòng API/SPA; chống chạy chồng, chống nộp trùng."
+    },
+    {
+      "file": "19-watchdog.js",
+      "title": "Watchdog tự chạy",
+      "lines": [
+        4998,
+        5074
+      ],
+      "desc": "Vòng quét tự động khi bật \"Tự động\": phát hiện câu mới, tự giải, tự mở khoá khi kẹt."
+    },
+    {
+      "file": "20-url-watch.js",
+      "title": "Theo dõi URL (SPA)",
+      "lines": [
+        5075,
+        5122
+      ],
+      "desc": "Bắt sự kiện đổi URL của SPA để cập nhật câu hiện tại mà không reload trang."
+    },
+    {
+      "file": "21-events.js",
+      "title": "Sự kiện nút trên panel",
+      "lines": [
+        5123,
+        5481
+      ],
+      "desc": "Gắn sự kiện cho các nút: Import, Chạy, Tự động, Kiểm tra, Copy log, lưu cấu hình..."
+    },
+    {
+      "file": "22-tabs.js",
+      "title": "Tab UI",
+      "lines": [
+        5482,
+        5527
+      ],
+      "desc": "Định nghĩa 6 tab + chuyển tab + nhớ tab đang mở."
+    },
+    {
+      "file": "23-model-ui.js",
+      "title": "Tab model",
+      "lines": [
+        5528,
+        5705
+      ],
+      "desc": "Bảng model: import .txt, bật/tắt, sắp xếp, test từng model, tự lưu."
+    },
+    {
+      "file": "24-tab-switch.js",
+      "title": "Render lười theo tab",
+      "lines": [
+        5706,
+        5764
+      ],
+      "desc": "Chỉ vẽ tab đang mở để panel nhẹ, không lag."
+    },
+    {
+      "file": "25-import.js",
+      "title": "Tab import đề",
+      "lines": [
+        5765,
+        6224
+      ],
+      "desc": "Import đề từ API/trang/file/paste, danh sách câu, giải & nộp hàng loạt, xuất JSON."
+    },
+    {
+      "file": "99-footer.js",
+      "title": "Kết thúc closure",
+      "lines": [
+        6225,
+        6225
+      ],
+      "desc": "Đóng closure `})();`"
+    }
+  ]
+}

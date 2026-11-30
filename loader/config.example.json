@@ -1,0 +1,10 @@
+{
+  "_huong_dan": "Đây là file cấu hình MẪU. Loader (onluyen-loader.user.js) không đọc file này — bạn điền đúng 3 giá trị dưới vào 3 dòng const ở đầu file loader rồi dán loader vào Tampermonkey.",
+  "github_user": "YOUR_GITHUB_USER",
+  "repo": "onluyen-tool",
+  "branch": "main",
+  "src_dir": "src",
+  "entry_require_url": "https://raw.githubusercontent.com/YOUR_GITHUB_USER/onluyen-tool/main/dist/onluyen_auto_tool_v13.0.user.js?v=13.0.0",
+  "raw_manifest_url": "https://raw.githubusercontent.com/YOUR_GITHUB_USER/onluyen-tool/main/src/manifest.json",
+  "cdn_fallback": "https://cdn.jsdelivr.net/gh/YOUR_GITHUB_USER/onluyen-tool@main"
+}
