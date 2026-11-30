@@ -24,7 +24,7 @@
     // ================== SỬA DUY NHẤT DÒNG NÀY ==================
     // Thay link dưới đây bằng link raw file code đã gộp của bạn.
     // (Nếu có dùng jsDelivr thì đổi thành: https://cdn.jsdelivr.net/gh/thanhngucomvn999/tuluyen-js@main/dist/tool.js)
-    const SCRIPT_URL = 'https://raw.githubusercontent.com/thanhngucomvn999/tuluyen-js/main/dist/solver.user.js';
+    const SCRIPT_URL = 'https://raw.githubusercontent.com/thanhngucomvn999/tuluyen-js/main/loader/onluyen-loader.user.js';
     // ===========================================================
 
     const CACHE_KEY = 'onluyen_single_loader_cache';
