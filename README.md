@@ -37,7 +37,7 @@ Yêu cầu: Cần cài extension **Tampermonkey** (hoặc Violentmonkey) trên t
 2. Màn hình Tampermonkey sẽ tự động hiện ra bảng cài đặt ➔ Nhấn **Cài đặt (Install)**.
 3. Mở trang web `app.onluyen.vn` và bắt đầu làm bài!
 
-*(Lưu ý: Nếu nút trên không hiện bảng cài đặt, bạn có thể vào Tampermonkey ➔ Tạo script mới ➔ Copy toàn bộ nội dung từ [link raw này](https://raw.githubusercontent.com/thanhngucomvn999/tuluyen-js/main/loader/tool.user.js) dán vào và nhấn `Ctrl + S`).*
+*(Lưu ý: Nếu nút trên không hiện bảng cài đặt, bạn có thể vào Tampermonkey ➔ Tạo script mới ➔ Copy toàn bộ nội dung từ [link raw này](https://raw.githubusercontent.com/thanhngucomvn999/tuluyen-js/main/tool.user.js) dán vào và nhấn `Ctrl + S`).*
 
 ### Cách 2: Sniper Fetch (Chạy trực tiếp qua Console - Siêu tốc)
 Dành cho ai muốn chạy thử nhanh mà không cần cài đặt gì.
