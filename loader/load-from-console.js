@@ -15,8 +15,8 @@
  * Sửa 3 dòng dưới cho đúng repo của bạn.
  */
 (async () => {
-    const GITHUB_USER = 'YOUR_GITHUB_USER';
-    const REPO = 'onluyen-tool';
+    const GITHUB_USER = 'thanhngucomvn999';
+    const REPO = 'tuluyen-js';
     const BRANCH = 'main';
     const SRC_DIR = 'src';
 

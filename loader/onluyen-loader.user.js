@@ -35,8 +35,8 @@
     'use strict';
 
     // ================== SỬA 3 DÒNG NÀY ==================
-    const GITHUB_USER = 'YOUR_GITHUB_USER';   // ví dụ: 'nguyenvana'
-    const REPO = 'onluyen-tool';              // tên repo trên GitHub
+    const GITHUB_USER = 'thanhngucomvn999';   // ví dụ: 'nguyenvana'
+    const REPO = 'tuluyen-js';              // tên repo trên GitHub
     const BRANCH = 'main';                    // 'main' hoặc 'master'
     // ====================================================
 
