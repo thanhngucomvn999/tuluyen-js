@@ -51,7 +51,7 @@ Lưu ý: Giao diện Panel của tool sẽ tự động xuất hiện sau khoả
 
 🎮 Bảng lệnh điều khiển (Console Commands)
 Bạn có thể nhập trực tiếp các lệnh này vào tab Console (F12) để điều khiển tool:
-
+```
 Lệnh	Chức năng
 OL.apply(kind, answer)	Ép tool tự bấm/nộp 1 đáp án cụ thể lên web (không cần gọi AI) để test.
 OL.selected()	Kiểm tra xem trên web hiện tại đang được chọn đáp án số mấy.
